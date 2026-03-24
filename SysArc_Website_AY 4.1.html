@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="SysArc US Inc — Enterprise platforms for digital lending and financial program management. Serving regulated financial institutions globally."/>
+<title>SysArc US Inc — Digital Lending & Financial Program Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --navy:    #162B55;
+  --navy2:   #1D3A73;
+  --navy3:   #0D1E3D;
+  --maroon:  #7A1F3D;
+  --maroon2: #9B2B52;
+  --purple:  #3D1A6E;
+  --purple2: #52269A;
+  --gold:    #C9943A;
+  --silver:  #8FA3B8;
+  --white:   #FFFFFF;
+  --ink:     #0F1923;
+  --ink2:    #2D3A4E;
+  --ink3:    #5A6E82;
+  --ink4:    #8FA3B8;
+
+  /* Pastels */
+  --sky:   #D4E4F4;
+  --sky2:  #E8F1FA;
+  --sky3:  #F2F7FD;
+  --blush: #F0D4DC;
+  --blush2:#F8E8EE;
+  --blush3:#FDF4F7;
+  --lilac: #E0D4F0;
+  --lilac2:#EDE5F7;
+  --cream: #FAFBFD;
+
+  --border:  #DDE6F0;
+  --border2: #EBF1F8;
+
+  /* Shadows */
+  --s1: 0 1px 4px rgba(22,43,85,.05);
+  --s2: 0 3px 14px rgba(22,43,85,.08);
+  --s3: 0 8px 32px rgba(22,43,85,.11);
+  --s4: 0 20px 60px rgba(22,43,85,.15);
+  --s5: 0 40px 100px rgba(22,43,85,.20);
+
+  --r1:6px; --r2:14px; --r3:22px; --r4:40px;
+  --f:'DM Sans',system-ui,sans-serif;
+
+  /* Glow colours */
+  --glow-navy:   rgba(22,43,85,.35);
+  --glow-maroon: rgba(122,31,61,.35);
+  --glow-purple: rgba(61,26,110,.35);
+  --glow-gold:   rgba(201,148,58,.35);
+}
+
+/* ═══ RESET & BASE ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--f);background:var(--white);color:var(--ink);overflow-x:hidden;cursor:none}
+img{max-width:100%;display:block}
+a{text-decoration:none;cursor:none}
+button{cursor:none}
+::selection{background:var(--sky);color:var(--navy)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--sky3)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--navy),var(--maroon));border-radius:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 52px}
+.sec{padding:104px 0}
+
+/* ═══ CUSTOM CURSOR ═══ */
+#cursor{
+  width:12px;height:12px;
+  border-radius:50%;background:var(--navy);
+  position:fixed;top:0;left:0;z-index:9999;
+  pointer-events:none;transform:translate(-50%,-50%);
+  transition:width .22s,height .22s,background .22s,opacity .22s;
+  mix-blend-mode:multiply;
+}
+#cursor-ring{
+  width:36px;height:36px;
+  border-radius:50%;border:1.5px solid var(--navy);
+  position:fixed;top:0;left:0;z-index:9998;
+  pointer-events:none;transform:translate(-50%,-50%);
+  transition:all .12s ease;opacity:.5;
+}
+#cursor.hover{width:48px;height:48px;background:var(--maroon);mix-blend-mode:multiply}
+#cursor-ring.hover{width:60px;height:60px;border-color:var(--maroon);opacity:.3}
+#cursor.click{width:8px;height:8px}
+
+/* ═══ NAV ═══ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:20px 0;transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+.nav.scrolled{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(28px) saturate(1.4);
+  padding:13px 0;
+  box-shadow:0 1px 0 var(--border), var(--s1);
+}
+.nav-i{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:0 52px}
+.nav-logo img{height:28px;display:block;transition:opacity .2s}
+.nav-logo img:hover{opacity:.8}
+.nav-logo-txt{font-size:18px;font-weight:700;color:var(--navy);display:none}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  transition:color .2s;position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:linear-gradient(90deg,var(--navy),var(--maroon));
+  transition:width .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover{color:var(--navy)}.nav-links a:hover::after{width:100%}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 22px;border-radius:100px;
+  background:var(--navy);color:#fff;font-family:var(--f);font-size:13px;font-weight:500;
+  border:none;transition:all .25s;
+  box-shadow:0 3px 16px var(--glow-navy);
+}
+.nav-cta:hover{background:var(--maroon);box-shadow:0 6px 24px var(--glow-maroon);transform:translateY(-1px)}
+.nav-ham{display:none;flex-direction:column;gap:5px;padding:6px;border:none;background:transparent}
+.nav-ham span{width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all .28s;display:block}
+.nav-mob{
+  display:none;position:fixed;inset:0;background:var(--white);
+  z-index:490;padding:90px 52px 40px;flex-direction:column;gap:6px;
+}
+.nav-mob.open{display:flex}
+.nav-mob a{font-size:20px;font-weight:500;color:var(--ink2);padding:14px 0;border-bottom:1px solid var(--border2);transition:color .2s,padding-left .2s}
+.nav-mob a:hover{color:var(--navy);padding-left:8px}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding-top:88px;
+  position:relative;overflow:hidden;
+  background:var(--white);
+}
+
+/* Animated gradient mesh */
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(212,228,244,.7) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 5% 85%, rgba(240,212,220,.55) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 55% 55%, rgba(224,212,240,.4) 0%, transparent 50%);
+  animation:meshShift 18s ease-in-out infinite alternate;
+}
+@keyframes meshShift{
+  0%{background:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(212,228,244,.7) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 5% 85%, rgba(240,212,220,.55) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 55% 55%, rgba(224,212,240,.4) 0%, transparent 50%)}
+  50%{background:
+    radial-gradient(ellipse 60% 70% at 70% 20%, rgba(212,228,244,.65) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 10% 75%, rgba(240,212,220,.6) 0%, transparent 50%),
+    radial-gradient(ellipse 45% 45% at 45% 60%, rgba(224,212,240,.45) 0%, transparent 50%)}
+  100%{background:
+    radial-gradient(ellipse 75% 55% at 75% 15%, rgba(212,228,244,.6) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 55% at 8% 80%, rgba(240,212,220,.5) 0%, transparent 50%),
+    radial-gradient(ellipse 42% 42% at 60% 50%, rgba(224,212,240,.5) 0%, transparent 50%)}
+}
+
+/* Fine dot grid */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(22,43,85,.1) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);
+}
+
+/* Canvas particles */
+#heroCanvas{position:absolute;inset:0;pointer-events:none;opacity:.6}
+
+.hero-body{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 460px;
+  gap:56px;align-items:center;padding:60px 0 40px;
+}
+
+/* ── Left side ── */
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:100px;
+  padding:6px 18px 6px 10px;margin-bottom:24px;
+  box-shadow:var(--s1);
+  animation:fadeUp .55s ease both;
+}
+.pill-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--navy);
+  animation:pillPulse 2.8s ease infinite;flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(22,43,85,.4);
+}
+@keyframes pillPulse{
+  0%{box-shadow:0 0 0 0 rgba(22,43,85,.4)}
+  70%{box-shadow:0 0 0 8px rgba(22,43,85,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,43,85,0)}
+}
+.pill-txt{font-size:11px;font-weight:600;color:var(--navy);letter-spacing:.02em}
+
+.hero-h{
+  font-size:clamp(44px,5.4vw,70px);font-weight:700;
+  line-height:1.06;letter-spacing:-.035em;color:var(--navy);
+  margin-bottom:22px;animation:fadeUp .68s .07s ease both;
+}
+/* Animated gradient text on keyword */
+.hero-h .glow-word{
+  background:linear-gradient(135deg,var(--maroon) 0%,var(--purple) 50%,var(--maroon) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:textShine 4s linear infinite;
+}
+@keyframes textShine{to{background-position:200% center}}
+
+.hero-p{
+  font-size:16.5px;line-height:1.78;color:var(--ink3);font-weight:300;
+  max-width:480px;margin-bottom:34px;animation:fadeUp .68s .14s ease both;
+}
+
+.hero-btns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:fadeUp .68s .21s ease both}
+
+/* Magnetic button wrapper */
+.mag-btn{display:inline-block;position:relative}
+.btn-prim{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 30px;border-radius:100px;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fff;font-family:var(--f);font-size:14px;font-weight:500;
+  border:none;box-shadow:0 6px 28px var(--glow-navy);
+  transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;
+}
+.btn-prim::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--maroon),var(--purple));
+  opacity:0;transition:opacity .3s;
+}
+.btn-prim:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px var(--glow-maroon)}
+.btn-prim:hover::before{opacity:1}
+.btn-prim span{position:relative;z-index:1}
+.btn-prim .arr{position:relative;z-index:1;transition:transform .3s}
+.btn-prim:hover .arr{transform:translate(3px,-3px)}
+
+.btn-sec{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 28px;border-radius:100px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  color:var(--navy);font-family:var(--f);font-size:14px;font-weight:500;
+  border:1.5px solid var(--border);
+  box-shadow:var(--s1);transition:all .28s;
+}
+.btn-sec:hover{background:var(--sky2);border-color:var(--sky);transform:translateY(-2px);box-shadow:var(--s2)}
+
+/* Stat strip */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.8);backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:var(--r2);
+  overflow:hidden;margin-top:30px;
+  box-shadow:var(--s2);
+  animation:fadeUp .68s .28s ease both;
+}
+.hst{
+  padding:16px 14px;border-right:1px solid var(--border);
+  text-align:center;transition:all .28s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.hst:last-child{border-right:none}
+.hst::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  transform:scaleX(0);transition:transform .3s;
+}
+.hst:nth-child(1)::before{background:linear-gradient(90deg,var(--navy),var(--navy2))}
+.hst:nth-child(2)::before{background:linear-gradient(90deg,var(--maroon),var(--maroon2))}
+.hst:nth-child(3)::before{background:linear-gradient(90deg,var(--purple),var(--purple2))}
+.hst:nth-child(4)::before{background:linear-gradient(90deg,var(--gold),#E0B050)}
+.hst:hover{background:var(--sky3)}.hst:hover::before{transform:scaleX(1)}
+.hst-n{font-size:26px;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.025em;display:block;margin-bottom:5px}
+.hst-n .acc{color:var(--maroon)}
+.hst-l{font-size:9.5px;font-weight:600;color:var(--ink4);letter-spacing:.07em;text-transform:uppercase;display:block;line-height:1.3}
+
+/* ── Right: hero card ── */
+.hero-card{
+  background:rgba(255,255,255,.88);backdrop-filter:blur(24px);
+  border:1.5px solid rgba(255,255,255,.9);
+  border-radius:var(--r3);
+  box-shadow:var(--s5), 0 0 0 1px rgba(255,255,255,.6) inset;
+  overflow:hidden;
+  animation:fadeUp .8s .12s ease both;
+  transform-style:preserve-3d;
+  transition:transform .08s ease;
+}
+.hc-stripe{
+  height:4px;
+  background:linear-gradient(90deg,var(--navy) 0%,var(--maroon) 40%,var(--purple) 70%,var(--gold) 100%);
+}
+.hc-in{padding:22px}
+.hc-tabs{
+  display:flex;background:var(--sky3);border:1px solid var(--sky);
+  border-radius:var(--r1);padding:4px;gap:3px;margin-bottom:16px;
+}
+.hct{
+  flex:1;padding:9px 6px;border-radius:calc(var(--r1) - 2px);
+  font-size:11px;font-weight:500;color:var(--ink3);
+  cursor:none;border:none;font-family:var(--f);
+  background:transparent;transition:all .22s;text-align:center;
+}
+.hct.on{background:var(--white);color:var(--navy);font-weight:600;box-shadow:var(--s1)}
+.hc-panel{display:none;animation:fadeUp .25s ease both}.hc-panel.on{display:block}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px}
+.hcs{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 11px;border-radius:var(--r1);
+  border:1px solid transparent;
+  transition:all .22s cubic-bezier(.4,0,.2,1);cursor:none;
+}
+.hcs.sky{background:var(--sky3);border-color:var(--sky)}
+.hcs.sky:hover{background:var(--sky2);transform:translateX(3px);box-shadow:var(--s1)}
+.hcs.blush{background:var(--blush3);border-color:var(--blush)}
+.hcs.blush:hover{background:var(--blush2);transform:translateX(3px);box-shadow:var(--s1)}
+.hcs-n{width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.hcs-l{font-size:10.5px;font-weight:400;color:var(--ink2);line-height:1.2}
+.hc-note{border-radius:var(--r1);padding:10px 13px;display:flex;align-items:center;gap:8px}
+.hcn-dot{width:6px;height:6px;border-radius:50%;background:#D4A017;flex-shrink:0;animation:pillPulse 2.5s ease infinite}
+.hcn-t{font-size:10.5px;color:rgba(255,255,255,.75);font-weight:300;line-height:1.4}
+.hcn-t strong{color:#fff;font-weight:600}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ TRUST BAR ═══ */
+.trust{
+  background:linear-gradient(to right,var(--navy3),var(--navy));
+  padding:20px 0;overflow:hidden;position:relative;
+}
+.trust::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 60px);
+}
+.trust-row{display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+.trust-lbl{font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.3);white-space:nowrap;flex-shrink:0}
+.trust-sep{width:1px;height:22px;background:rgba(255,255,255,.15);flex-shrink:0}
+.trust-track{flex:1;overflow:hidden;position:relative}
+.trust-track::before,.trust-track::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.trust-track::before{left:0;background:linear-gradient(90deg,var(--navy3),transparent)}
+.trust-track::after{right:0;background:linear-gradient(270deg,var(--navy3),transparent)}
+.trust-logos{display:flex;align-items:center;gap:52px;animation:marquee 32s linear infinite;width:max-content}
+.trust-logos:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tl{font-size:12px;font-weight:500;color:rgba(255,255,255,.35);transition:color .25s;white-space:nowrap;cursor:default;letter-spacing:.04em}
+.tl:hover{color:rgba(255,255,255,.85)}
+
+/* ═══ SECTION LABEL ═══ */
+.sec-lbl{display:flex;align-items:center;gap:14px;margin-bottom:56px}
+.sl-n{font-size:10px;font-weight:500;color:var(--ink4);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.sl-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* ═══ EYEBROW ═══ */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--maroon);margin-bottom:14px}
+.eyebrow::before{content:'';width:18px;height:1.5px;background:var(--maroon);flex-shrink:0}
+.eyebrow.en{color:var(--navy)}.eyebrow.en::before{background:var(--navy)}
+.eyebrow.ep{color:var(--purple)}.eyebrow.ep::before{background:var(--purple)}
+.eyebrow.ew{color:rgba(255,255,255,.5)}.eyebrow.ew::before{background:rgba(255,255,255,.35)}
+
+/* ═══ CAPABILITIES — 3D tilt cards ═══ */
+.caps{background:var(--white)}
+.caps-lay{display:grid;grid-template-columns:320px 1fr;gap:80px;align-items:start}
+.caps-left{position:sticky;top:92px}
+.h2{font-size:clamp(28px,3.2vw,42px);font-weight:600;line-height:1.16;letter-spacing:-.022em;color:var(--navy)}
+.lead{font-size:16px;line-height:1.78;color:var(--ink3);font-weight:300;max-width:520px}
+
+.caps-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.cap{
+  background:var(--white);padding:32px 26px;
+  position:relative;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);
+  cursor:none;
+  transform-style:preserve-3d;
+}
+.cap:nth-child(1){border-radius:var(--r2) 0 0 0}
+.cap:nth-child(2){border-radius:0 var(--r2) 0 0}
+.cap:nth-child(3){border-radius:0 0 0 var(--r2)}
+.cap:nth-child(4){border-radius:0 0 var(--r2) 0}
+
+/* Shimmer overlay */
+.cap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%);
+  background-size:200% 200%;background-position:200% 200%;
+  transition:background-position .6s ease;
+}
+.cap:hover::before{background-position:-50% -50%}
+.cap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.cap:nth-child(odd)::after{background:linear-gradient(90deg,var(--navy),var(--navy2))}
+.cap:nth-child(even)::after{background:linear-gradient(90deg,var(--maroon),var(--purple))}
+.cap:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--s4);z-index:2}.cap:hover::after{transform:scaleX(1)}
+.cap:nth-child(odd):hover{background:var(--sky3)}.cap:nth-child(even):hover{background:var(--blush3)}
+.cap-num{
+  font-size:38px;font-weight:700;color:var(--border);
+  line-height:1;margin-bottom:16px;letter-spacing:-.02em;transition:all .4s;
+  display:inline-block;
+}
+.cap:hover .cap-num{color:var(--sky);transform:scale(1.15) rotate(-4deg)}
+.cap:nth-child(even):hover .cap-num{color:var(--blush);transform:scale(1.15) rotate(4deg)}
+.cap-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:8px;letter-spacing:-.01em}
+.cap-body{font-size:12.5px;color:var(--ink3);line-height:1.68;font-weight:300}
+
+/* ═══ ECOSYSTEM ═══ */
+.eco{
+  background:linear-gradient(135deg,var(--sky3) 0%,rgba(240,212,220,.25) 50%,var(--lilac2) 100%);
+  position:relative;overflow:hidden;
+}
+.eco::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23162B55' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.eco-top{display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:28px;margin-bottom:38px;position:relative;z-index:1}
+.eco-sw{display:flex;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1.5px solid var(--border);border-radius:100px;padding:4px;gap:3px;box-shadow:var(--s1)}
+.esb{
+  display:flex;align-items:center;gap:6px;
+  padding:9px 20px;border-radius:100px;
+  font-size:12.5px;font-weight:500;color:var(--ink3);
+  cursor:none;border:none;font-family:var(--f);
+  background:transparent;transition:all .28s cubic-bezier(.4,0,.2,1);
+}
+.esb.on-n{background:var(--navy);color:#fff;box-shadow:0 4px 14px var(--glow-navy)}
+.esb.on-m{background:var(--maroon);color:#fff;box-shadow:0 4px 14px var(--glow-maroon)}
+.esb:not([class*="on"]):hover{background:rgba(255,255,255,.8);color:var(--navy)}
+.eco-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1}
+.eco-single{display:none;position:relative;z-index:1}.eco-single.on{display:flex;justify-content:center}
+.eco-single .etrack{max-width:580px;width:100%}
+.etrack{
+  background:rgba(255,255,255,.9);backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,.9);border-radius:var(--r2);
+  overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:var(--s2);
+}
+.etrack:hover{box-shadow:var(--s4);transform:translateY(-4px);border-color:transparent}
+.eth{padding:18px 22px;display:flex;align-items:center;gap:13px;border-bottom:1px solid rgba(255,255,255,.7)}
+.eth.sky{background:linear-gradient(135deg,var(--sky2),rgba(255,255,255,.95));border-bottom-color:var(--sky)}
+.eth.blush{background:linear-gradient(135deg,var(--blush2),rgba(255,255,255,.95));border-bottom-color:var(--blush)}
+.eth-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;box-shadow:var(--s1)}
+.sky .eth-ico{background:var(--navy);color:#fff}.blush .eth-ico{background:var(--maroon);color:#fff}
+.eth-title{font-size:13.5px;font-weight:600;color:var(--navy)}
+.eth-sub{font-size:10.5px;color:var(--ink3);font-weight:300;margin-top:1px}
+.et-ph{padding:16px 22px;border-bottom:1px solid rgba(22,43,85,.05)}
+.et-ph:last-child{border-bottom:none}
+.et-plbl{font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.pl-sky{color:var(--navy2)}.pl-sky::after{content:'';flex:1;height:1px;background:var(--sky)}
+.pl-blush{color:var(--maroon)}.pl-blush::after{content:'';flex:1;height:1px;background:var(--blush)}
+.et-steps{display:flex;flex-direction:column}
+.et-step{display:flex;transition:all .2s}
+.et-step:hover .esc{padding-left:14px}
+.esl{display:flex;flex-direction:column;align-items:center;width:18px;flex-shrink:0;padding-top:5px}
+.esd{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--sky);background:var(--white);transition:all .25s;flex-shrink:0}
+.esd.m{border-color:var(--blush)}
+.et-step:hover .esd{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,43,85,.15)}
+.et-step:hover .esd.m{background:var(--maroon);border-color:var(--maroon);box-shadow:0 0 0 3px rgba(122,31,61,.15)}
+.es-line{flex:1;width:1.5px;background:linear-gradient(to bottom,var(--border),transparent);margin:2px 0}
+.et-step:last-child .es-line{display:none}
+.esc{padding:0 0 12px 10px;flex:1;transition:padding-left .2s}
+.esn{font-size:12px;font-weight:600;color:var(--navy);transition:color .2s}
+.esn.m{color:var(--maroon)}
+.esd-t{font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.5;font-weight:300}
+.et-foot{padding:13px 22px;display:flex;justify-content:space-between;align-items:center}
+.etf-sky{background:linear-gradient(135deg,var(--sky3),rgba(255,255,255,.9));border-top:1px solid var(--sky)}
+.etf-blush{background:linear-gradient(135deg,var(--blush3),rgba(255,255,255,.9));border-top:1px solid var(--blush)}
+.etag{font-size:8.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:100px}
+.etag-sky{background:var(--sky2);color:var(--navy2);border:1px solid var(--sky)}
+.etag-blush{background:var(--blush2);color:var(--maroon);border:1px solid var(--blush)}
+.etf-tags{display:flex;gap:5px;flex-wrap:wrap}
+.etf-link{font-size:11.5px;font-weight:500;color:var(--navy);display:flex;align-items:center;gap:4px;transition:gap .22s}
+.etf-link.m{color:var(--maroon)}.etf-link:hover{gap:8px}
+
+/* ═══ RESULTS — cinematic dark ═══ */
+.results{
+  background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 50%,#1A1040 100%);
+  position:relative;overflow:hidden;
+}
+.results::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 80% 10%,rgba(122,31,61,.3),transparent 45%),
+    radial-gradient(ellipse at 10% 90%,rgba(61,26,110,.25),transparent 45%),
+    radial-gradient(ellipse at 50% 50%,rgba(201,148,58,.06),transparent 55%);
+}
+/* Animated lines */
+.res-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.res-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:lineSweep 6s linear infinite}
+.res-line:nth-child(1){top:20%;width:100%;animation-delay:0s}
+.res-line:nth-child(2){top:50%;width:100%;animation-delay:2s}
+.res-line:nth-child(3){top:80%;width:100%;animation-delay:4s}
+@keyframes lineSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.res-in{position:relative;z-index:1}
+.res-head{margin-bottom:56px}
+.res-head .h2{color:#fff;font-size:clamp(28px,3.5vw,44px)}
+.res-head .lead{color:rgba(255,255,255,.48)}
+
+.res-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:var(--r2);overflow:hidden}
+.rcard{
+  background:rgba(255,255,255,.04);
+  padding:44px 32px;cursor:default;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+/* Shimmer on hover */
+.rcard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.04) 50%,transparent 70%);
+  background-size:200% 200%;background-position:200% 200%;
+  transition:background-position .6s ease;
+}
+.rcard:hover::before{background-position:-50% -50%}
+.rcard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.rcard:nth-child(1)::after{background:linear-gradient(90deg,var(--sky),rgba(212,228,244,.3))}
+.rcard:nth-child(2)::after{background:linear-gradient(90deg,var(--blush),rgba(240,212,220,.3))}
+.rcard:nth-child(3)::after{background:linear-gradient(90deg,var(--gold),rgba(201,148,58,.3))}
+.rcard:hover{background:rgba(255,255,255,.08);transform:translateY(-4px)}
+.rc-tag{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:22px;display:flex;align-items:center;gap:7px}
+.rc-tag::before{content:'';width:12px;height:1px;background:rgba(255,255,255,.22)}
+.rc-num{
+  font-size:clamp(52px,7vw,84px);font-weight:700;
+  color:#fff;letter-spacing:-.04em;line-height:1;
+  display:block;margin-bottom:8px;
+  transition:transform .3s;
+}
+.rcard:hover .rc-num{transform:scale(1.04)}
+.rc-num .acc{color:var(--blush)}
+.rc-unit{font-size:11px;font-weight:500;color:rgba(255,255,255,.28);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;display:block}
+.rc-div{width:24px;height:1.5px;background:rgba(255,255,255,.15);margin-bottom:16px}
+.rc-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.72;font-weight:300}
+
+/* ═══ PRODUCTS — animated cards ═══ */
+.products{background:var(--cream);position:relative}
+.products::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+.prod-head{display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:24px;margin-bottom:40px}
+.ftabs{display:flex;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1.5px solid var(--border);border-radius:100px;padding:4px;gap:3px;box-shadow:var(--s1)}
+.ftab{
+  padding:8px 18px;border-radius:100px;
+  font-size:12px;font-weight:500;color:var(--ink3);
+  cursor:none;border:none;font-family:var(--f);
+  background:transparent;transition:all .28s;
+}
+.ftab.on{background:var(--navy);color:#fff;box-shadow:0 4px 14px var(--glow-navy)}
+.ftab:not(.on):hover{background:var(--sky2);color:var(--navy)}
+
+.dlbl{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink4);padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:14px;display:none}
+.dlbl.show{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.pcard{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;
+  display:none;flex-direction:column;
+  transition:all .35s cubic-bezier(.4,0,.2,1);cursor:none;
+  position:relative;
+}
+.pcard.show{display:flex;animation:fadeUp .35s ease}
+.pcard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);
+  background-size:200% 200%;background-position:200% 200%;
+  transition:background-position .6s ease;opacity:0;
+}
+.pcard:hover::before{background-position:-50% -50%;opacity:1}
+.pcard:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--s4);border-color:transparent;z-index:2}
+.pc-bar{height:3px;flex-shrink:0;transition:height .3s}
+.pcard:hover .pc-bar{height:4px}
+.pcb-n{background:linear-gradient(90deg,var(--navy),var(--navy2))}
+.pcb-m{background:linear-gradient(90deg,var(--maroon),var(--maroon2))}
+.pcb-p{background:linear-gradient(90deg,var(--purple),var(--purple2))}
+.pcbody{padding:22px 20px;display:flex;flex-direction:column;flex:1;position:relative;z-index:1}
+.pc-row1{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.pcico{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .3s cubic-bezier(.4,0,.2,1);font-size:18px;
+}
+.ico-n{background:var(--sky2);color:var(--navy)}.ico-m{background:var(--blush2);color:var(--maroon)}.ico-p{background:var(--lilac2);color:var(--purple)}
+.pcard:hover .ico-n{background:var(--navy);color:#fff;transform:rotate(-8deg) scale(1.1);box-shadow:0 6px 18px var(--glow-navy)}
+.pcard:hover .ico-m{background:var(--maroon);color:#fff;transform:rotate(-8deg) scale(1.1);box-shadow:0 6px 18px var(--glow-maroon)}
+.pcard:hover .ico-p{background:var(--purple);color:#fff;transform:rotate(-8deg) scale(1.1);box-shadow:0 6px 18px var(--glow-purple)}
+.pcbadge{font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px}
+.pb-n{background:var(--sky2);color:var(--navy2);border:1px solid var(--sky)}
+.pb-m{background:var(--blush2);color:var(--maroon);border:1px solid var(--blush)}
+.pb-p{background:var(--lilac2);color:var(--purple);border:1px solid var(--lilac)}
+.pcname{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:7px;line-height:1.3;transition:color .2s}
+.pcard:hover .pcname{color:var(--maroon)}
+.pcdesc{font-size:12px;line-height:1.68;color:var(--ink3);flex:1;margin-bottom:14px;font-weight:300}
+.pcfoot{display:flex;align-items:center;justify-content:space-between;padding-top:11px;border-top:1px solid var(--border2)}
+.pcpill{font-size:9px;font-weight:500;padding:3px 9px;border-radius:100px}
+.pp-n{background:var(--sky2);color:var(--navy2)}.pp-m{background:var(--blush2);color:var(--maroon)}.pp-p{background:var(--lilac2);color:var(--purple)}
+.pclink{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:4px;transition:all .22s}
+.pl-n{color:var(--navy)}.pl-m{color:var(--maroon)}.pl-p{color:var(--purple)}
+.pclink:hover{gap:8px}
+
+/* ═══ WHY SYSARC ═══ */
+.why{background:var(--white);overflow:hidden;position:relative}
+.why::before{
+  content:'';position:absolute;bottom:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,var(--lilac2) 0%,transparent 65%);
+  pointer-events:none;animation:blobFloat 20s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{0%{transform:translate(0,0)}100%{transform:translate(-30px,30px)}}
+.why-lay{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start;margin-top:48px;position:relative;z-index:1}
+.why-cards{display:flex;flex-direction:column;gap:10px}
+.wcard{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:20px 20px;
+  border:1.5px solid var(--border);border-radius:var(--r2);
+  background:var(--white);transition:all .3s cubic-bezier(.4,0,.2,1);
+  cursor:none;position:relative;overflow:hidden;
+}
+.wcard::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;transform:scaleY(0);transform-origin:bottom;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.wcard:nth-child(odd)::before{background:linear-gradient(to top,var(--navy),var(--navy2))}
+.wcard:nth-child(even)::before{background:linear-gradient(to top,var(--maroon),var(--purple))}
+.wcard:hover{box-shadow:var(--s3);transform:translateX(6px)}.wcard:hover::before{transform:scaleY(1)}
+.wcard:nth-child(odd):hover{background:var(--sky3);border-color:var(--sky)}
+.wcard:nth-child(even):hover{background:var(--blush3);border-color:var(--blush)}
+.wico{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:18px;transition:all .3s;
+}
+.wcard:nth-child(odd) .wico{background:var(--sky2)}
+.wcard:nth-child(even) .wico{background:var(--blush2)}
+.wcard:nth-child(odd):hover .wico{background:var(--navy);color:#fff;transform:rotate(-6deg) scale(1.08)}
+.wcard:nth-child(even):hover .wico{background:var(--maroon);color:#fff;transform:rotate(6deg) scale(1.08)}
+.wc-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:3px;transition:color .2s}
+.wcard:hover .wc-title{color:var(--maroon)}
+.wc-body{font-size:12.5px;color:var(--ink3);line-height:1.65;font-weight:300}
+/* Side panel */
+.why-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
+.gp{
+  background:linear-gradient(135deg,var(--sky3),rgba(255,255,255,.9));
+  border:1.5px solid var(--sky);border-radius:var(--r2);padding:24px;
+  box-shadow:var(--s2);
+}
+.gp-h{font-size:15.5px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.gp-s{font-size:11px;color:var(--ink3);margin-bottom:18px;font-weight:300}
+.regions{display:flex;flex-direction:column;gap:7px}
+.rg{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:var(--r1);padding:11px 14px;
+  transition:all .25s cubic-bezier(.4,0,.2,1);cursor:default;
+}
+.rg:hover{border-color:var(--sky);transform:translateX(4px);box-shadow:var(--s2);background:var(--sky3)}
+.rf{font-size:20px;flex-shrink:0;line-height:1.3;transition:transform .2s}
+.rg:hover .rf{transform:scale(1.18)}
+.rn{font-size:12px;font-weight:600;color:var(--navy)}
+.rp{font-size:10.5px;color:var(--ink3);font-weight:300;line-height:1.35;margin-top:1px}
+.her{
+  background:linear-gradient(135deg,var(--navy3),var(--navy));
+  border-radius:var(--r2);padding:20px 22px;
+  position:relative;overflow:hidden;box-shadow:var(--s3);
+}
+.her::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--maroon),var(--purple),var(--gold))}
+.her-lbl{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px}
+.her-txt{font-size:12px;color:rgba(255,255,255,.62);line-height:1.7;font-weight:300}
+.her-txt strong{color:#fff;font-weight:600}
+
+/* ═══ CTA BAND — premium gradient ═══ */
+.cta-band{
+  background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 40%,var(--purple) 80%,var(--maroon) 100%);
+  padding:80px 0;position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 40px);
+}
+.cta-band::after{
+  content:'';position:absolute;top:-50%;right:-10%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,148,58,.15),transparent 65%);
+  animation:blobFloat 15s ease-in-out infinite alternate;
+}
+.cta-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.cta-h{font-size:clamp(22px,3vw,36px);font-weight:600;color:#fff;line-height:1.18;letter-spacing:-.022em;margin-bottom:8px}
+.cta-p{font-size:15px;color:rgba(255,255,255,.48);font-weight:300}
+.cta-btns{display:flex;align-items:center;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.btn-white{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 26px;border-radius:100px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  color:#fff;font-family:var(--f);font-size:13.5px;font-weight:500;
+  border:1.5px solid rgba(255,255,255,.25);
+  transition:all .28s;
+}
+.btn-white:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 26px;border-radius:100px;
+  background:var(--gold);color:#fff;font-family:var(--f);font-size:13.5px;font-weight:600;
+  border:none;box-shadow:0 4px 20px var(--glow-gold);
+  transition:all .28s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow-gold)}
+
+/* ═══ CONTACT ═══ */
+.contact{
+  background:linear-gradient(160deg,var(--navy3) 0%,var(--navy) 60%,#14103A 100%);
+  padding:96px 0;position:relative;overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 40%,rgba(61,26,110,.3),transparent 50%),
+             radial-gradient(ellipse at 20% 80%,rgba(122,31,61,.2),transparent 45%);
+}
+.contact-lay{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.cl-h .h2{color:#fff;font-size:clamp(26px,3.5vw,44px)}
+.cl-p{font-size:15.5px;color:rgba(255,255,255,.45);font-weight:300;line-height:1.76;max-width:380px;margin-top:14px}
+.cl-cons{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.ccon{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;color:rgba(255,255,255,.45);font-weight:300;
+  text-decoration:none;transition:all .22s;
+}
+.ccon:hover{color:rgba(255,255,255,.9);transform:translateX(4px)}
+.ccico{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:14px;transition:all .22s;
+}
+.ccon:hover .ccico{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25)}
+/* Form */
+.cform{
+  background:rgba(255,255,255,.95);backdrop-filter:blur(24px);
+  border-radius:var(--r3);padding:36px;
+  box-shadow:0 32px 80px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.5) inset;
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg{display:flex;flex-direction:column}
+.fl{font-size:10px;font-weight:600;color:var(--navy);margin-bottom:5px;letter-spacing:.07em;text-transform:uppercase}
+.fi,.fs,.ft{
+  padding:12px 14px;border:1.5px solid var(--border);
+  border-radius:var(--r1);font-family:var(--f);font-size:13.5px;
+  color:var(--ink);background:var(--white);
+  transition:all .25s;font-weight:300;
+}
+.fi::placeholder,.ft::placeholder{color:var(--ink4)}
+.fi:focus,.fs:focus,.ft:focus{
+  outline:none;border-color:var(--navy);
+  background:var(--sky3);
+  box-shadow:0 0 0 4px rgba(22,43,85,.08);
+}
+.ft{resize:vertical;min-height:82px}
+.fsub{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--maroon),var(--purple));
+  color:#fff;border:none;border-radius:100px;
+  font-family:var(--f);font-size:14px;font-weight:600;
+  cursor:none;transition:all .3s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:6px;letter-spacing:.01em;
+  box-shadow:0 6px 24px var(--glow-maroon);
+  position:relative;overflow:hidden;
+}
+.fsub::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  opacity:0;transition:opacity .3s;
+}
+.fsub:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 12px 36px var(--glow-navy)}
+.fsub:hover::before{opacity:1}
+.fsub span,.fsub .arr{position:relative;z-index:1}
+.fsub .arr{transition:transform .3s}
+.fsub:hover .arr{transform:translate(3px,-3px)}
+.fprivacy{font-size:9.5px;color:var(--ink4);text-align:center;margin-top:10px;font-weight:300}
+.fok{
+  display:none;background:linear-gradient(135deg,var(--sky3),var(--sky2));
+  border:1px solid var(--sky);border-radius:var(--r1);
+  padding:16px 18px;text-align:center;
+  font-size:14px;color:var(--navy);font-weight:500;margin-top:10px;
+}
+.fok.show{display:block;animation:fadeUp .4s ease}
+
+/* ═══ FOOTER ═══ */
+footer{
+  background:var(--ink);color:rgba(255,255,255,.4);
+  padding:56px 0 24px;
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--navy),var(--maroon),var(--purple),var(--gold)) 1;
+}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.fb-name{
+  font-size:19px;font-weight:700;color:rgba(255,255,255,.85);
+  display:block;margin-bottom:14px;letter-spacing:-.02em;
+}
+.fb-txt{font-size:12px;line-height:1.76;color:rgba(255,255,255,.3);margin-bottom:14px;max-width:252px;font-weight:300}
+.fb-her{font-size:11px;color:rgba(255,255,255,.18);line-height:1.64;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-style:italic;font-weight:300}
+.fcons{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.fcon{display:flex;align-items:center;gap:9px;font-size:12px;color:rgba(255,255,255,.28);text-decoration:none;transition:all .22s;font-weight:300}
+.fcon:hover{color:rgba(255,255,255,.72);transform:translateX(3px)}
+.fci{width:22px;height:22px;border-radius:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:10px}
+.fcol h4{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.48);margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:8px}
+.flinks a{font-size:12px;color:rgba(255,255,255,.26);text-decoration:none;transition:all .22s;font-weight:300}
+.flinks a:hover{color:rgba(255,255,255,.72);padding-left:5px}
+.foot-btm{padding-top:18px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-btm p{font-size:10.5px;color:rgba(255,255,255,.18);font-weight:300}
+.fflags{display:flex;gap:12px}
+.ff{font-size:10px;color:rgba(255,255,255,.18)}
+
+/* ═══ SCROLL REVEAL ═══ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv1{transition-delay:.08s}.rv2{transition-delay:.16s}.rv3{transition-delay:.24s}.rv4{transition-delay:.32s}
+
+/* ═══ COUNTER ═══ */
+.count{display:inline-block}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1080px){
+  .hero-body{grid-template-columns:1fr;gap:36px}.hero-card{max-width:520px}
+  .caps-lay{grid-template-columns:1fr}.caps-left{position:static}
+  .caps-grid{grid-template-columns:1fr 1fr}
+  .eco-top{grid-template-columns:1fr}.eco-grid{grid-template-columns:1fr}
+  .res-cards{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .why-lay{grid-template-columns:1fr}.why-side{position:static}
+  .cta-in{grid-template-columns:1fr;gap:22px}.cta-btns{flex-wrap:wrap}
+  .contact-lay{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .prod-head{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:720px){
+  .nav-links,.nav-cta{display:none}.nav-ham{display:flex}
+  .wrap{padding:0 22px}.sec{padding:68px 0}
+  .caps-grid,.res-cards,.pgrid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hst:nth-child(3){border-top:1px solid var(--border)}
+  body{cursor:auto}#cursor,#cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="nav-i">
+    <a href="#" style="display:flex;align-items:center">
+      <img src="https://img.mailinblue.com/10616538/images/content_library/original/699e9feb49d9a3966e9edce3.png"
+        id="nimg" style="height:28px" alt="SysArc US Inc"
+        onerror="this.style.display='none';document.getElementById('ntxt').style.display='block'">
+      <span id="ntxt" class="nav-logo-txt" style="display:none">SysArc</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#ecosystem">Ecosystem</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="nav-cta" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Request Demo ↗</button>
+      <div class="nav-ham" onclick="toggleMob()" id="ham">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="nav-mob" id="mobNav">
+  <a href="#platform" onclick="toggleMob()">Platform</a>
+  <a href="#ecosystem" onclick="toggleMob()">Ecosystem</a>
+  <a href="#products" onclick="toggleMob()">Products</a>
+  <a href="#about" onclick="toggleMob()">About</a>
+  <a href="#contact" onclick="toggleMob()">Contact</a>
+  <button class="nav-cta" style="margin-top:16px;border-radius:100px;padding:14px 28px;font-size:15px" onclick="toggleMob();document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Request a Demo ↗</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="top">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="wrap" style="flex:1;display:flex;align-items:center">
+    <div class="hero-body">
+      <div>
+        <div class="hero-pill">
+          <div class="pill-dot"></div>
+          <span class="pill-txt">Trusted by financial institutions across 4 continents</span>
+        </div>
+        <h1 class="hero-h">
+          Automate Lending.<br>
+          <span class="glow-word">Administer Programs.</span><br>
+          Govern Both.
+        </h1>
+        <p class="hero-p">Enterprise platforms for digital lending automation and financial program management — purpose-built for banks, housing finance agencies, and regulated lending organizations worldwide.</p>
+        <div class="hero-btns">
+          <div class="mag-btn">
+            <a href="#contact" class="btn-prim">
+              <span>Request a Demo</span>
+              <span class="arr">↗</span>
+            </a>
+          </div>
+          <a href="#platform" class="btn-sec">Explore Platform →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hst">
+            <span class="hst-n"><span class="count" data-target="96">0</span><span class="acc">%</span></span>
+            <span class="hst-l">Digital Loan<br>Processing</span>
+          </div>
+          <div class="hst">
+            <span class="hst-n"><span class="count" data-target="4">0</span></span>
+            <span class="hst-l">Continents<br>Served</span>
+          </div>
+          <div class="hst">
+            <span class="hst-n"><span class="count" data-target="9">0</span><span class="acc">+</span></span>
+            <span class="hst-l">Financial<br>Institutions</span>
+          </div>
+          <div class="hst">
+            <span class="hst-n" style="font-size:14px;font-weight:600;color:var(--maroon);line-height:1.3;padding-top:4px">Weeks<br>→ Hours</span>
+            <span class="hst-l">Grant<br>Processing</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card -->
+      <div class="hero-card" id="heroCard">
+        <div class="hc-stripe"></div>
+        <div class="hc-in">
+          <div class="hc-tabs">
+            <button class="hct on" onclick="hcTab(this,'hl')">Lending Lifecycle</button>
+            <button class="hct" onclick="hcTab(this,'hp')">Program Admin</button>
+          </div>
+          <div class="hc-panel on" id="hl">
+            <div class="hc-grid">
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">1</div><span class="hcs-l">Borrower Onboarding</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">2</div><span class="hcs-l">Loan Origination</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">3</div><span class="hcs-l">Credit Evaluation</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">4</div><span class="hcs-l">Document Collection</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">5</div><span class="hcs-l">Approval Workflows</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">6</div><span class="hcs-l">Disbursement</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">7</div><span class="hcs-l">Loan Servicing</span></div>
+              <div class="hcs sky"><div class="hcs-n" style="background:var(--navy)">8</div><span class="hcs-l">Portfolio Analytics</span></div>
+            </div>
+            <div class="hc-note" style="background:var(--navy)"><div class="hcn-dot"></div><div class="hcn-t">For <strong>banks &amp; lending institutions</strong> — retail, MSME, corporate &amp; housing</div></div>
+          </div>
+          <div class="hc-panel" id="hp">
+            <div class="hc-grid">
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">1</div><span class="hcs-l">Program Setup</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">2</div><span class="hcs-l">Application Intake</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">3</div><span class="hcs-l">Eligibility Validation</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">4</div><span class="hcs-l">Scoring &amp; Ranking</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">5</div><span class="hcs-l">Award Workflows</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">6</div><span class="hcs-l">Subsidy Disbursement</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">7</div><span class="hcs-l">Progress Reporting</span></div>
+              <div class="hcs blush"><div class="hcs-n" style="background:var(--maroon)">8</div><span class="hcs-l">Compliance Monitoring</span></div>
+            </div>
+            <div class="hc-note" style="background:var(--maroon)"><div class="hcn-dot"></div><div class="hcn-t">For <strong>housing finance agencies</strong> — AHP, CIP &amp; community programs</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-row">
+      <span class="trust-lbl">Trusted By</span>
+      <div class="trust-sep"></div>
+      <div class="trust-track">
+        <div class="trust-logos">
+          <span class="tl">FHLB Atlanta</span><span class="tl">FHLB Indianapolis</span>
+          <span class="tl">Abu Dhabi Commercial Bank</span><span class="tl">Al Masraf</span>
+          <span class="tl">Federal Bank</span><span class="tl">Highpoints Funding</span>
+          <span class="tl">Xtenda</span><span class="tl">Soluciones de Capital</span>
+          <span class="tl">FHLB Atlanta</span><span class="tl">FHLB Indianapolis</span>
+          <span class="tl">Abu Dhabi Commercial Bank</span><span class="tl">Al Masraf</span>
+          <span class="tl">Federal Bank</span><span class="tl">Highpoints Funding</span>
+          <span class="tl">Xtenda</span><span class="tl">Soluciones de Capital</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CAPABILITIES ═══ -->
+<section class="sec caps" id="platform">
+  <div class="wrap">
+    <div class="sec-lbl rv"><span class="sl-n">01 — Platform Capabilities</span><div class="sl-line"></div></div>
+    <div class="caps-lay">
+      <div class="caps-left rv">
+        <div class="eyebrow en">Core Platform</div>
+        <h2 class="h2" style="margin-bottom:18px">Two domains.<br>One architecture.</h2>
+        <p class="lead">SysArc serves institutions that originate loans and agencies that administer grant programs. Both require speed, auditability, and regulatory control — simultaneously.</p>
+      </div>
+      <div class="caps-grid rv">
+        <div class="cap"><div class="cap-num">01</div><div class="cap-title">Lending Lifecycle Automation</div><p class="cap-body">End-to-end loan automation from borrower onboarding and credit evaluation through approval, disbursement, servicing, and portfolio monitoring.</p></div>
+        <div class="cap"><div class="cap-num">02</div><div class="cap-title">Financial Program Administration</div><p class="cap-body">Housing finance and community program management — application intake, eligibility scoring, award workflows, subsidy disbursement, and compliance monitoring.</p></div>
+        <div class="cap"><div class="cap-num">03</div><div class="cap-title">Regulatory Governance</div><p class="cap-body">Built-in authorization frameworks, role-based access controls, complete audit trails, and policy enforcement for strictly regulated environments.</p></div>
+        <div class="cap"><div class="cap-num">04</div><div class="cap-title">Multi-Jurisdiction Scale</div><p class="cap-body">Multi-entity, multi-currency operations across the United States, Middle East, South Asia, Latin America, and Africa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ECOSYSTEM ═══ -->
+<section class="sec eco" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-lbl rv"><span class="sl-n">02 — End-to-End Ecosystem</span><div class="sl-line" style="background:linear-gradient(90deg,var(--sky),transparent)"></div></div>
+    <div class="eco-top rv">
+      <div>
+        <div class="eyebrow">Workflow Architecture</div>
+        <h2 class="h2">Purpose-built for<br>two distinct operations</h2>
+        <p class="lead" style="margin-top:12px;max-width:440px">Each platform is designed around the specific structure of its domain — not a generic tool adapted for finance.</p>
+      </div>
+      <div class="eco-sw">
+        <button class="esb on-n" id="sw-both" onclick="ecoSw('both')">⊞ Both</button>
+        <button class="esb" id="sw-lend" onclick="ecoSw('lend')">🏦 Lending</button>
+        <button class="esb" id="sw-prog" onclick="ecoSw('prog')">🏛 Programs</button>
+      </div>
+    </div>
+
+    <!-- Both -->
+    <div class="eco-grid rv" id="ep-both">
+      <div class="etrack">
+        <div class="eth sky"><div class="eth-ico">🏦</div><div><div class="eth-title">Banks &amp; Lending Institutions</div><div class="eth-sub">Complete loan lifecycle — origination through analytics</div></div></div>
+        <div class="et-ph"><div class="et-plbl pl-sky">Phase I — Origination</div><div class="et-steps">
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Borrower Onboarding</div><div class="esd-t">Digital KYC, identity verification, customer profile creation</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Loan Application</div><div class="esd-t">Multi-channel intake — web, mobile, and field</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Document Collection</div><div class="esd-t">Automated capture, validation, and completeness checks</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div></div><div class="esc"><div class="esn">Credit Evaluation</div><div class="esd-t">Automated underwriting and configurable decision support</div></div></div>
+        </div></div>
+        <div class="et-ph"><div class="et-plbl pl-sky">Phase II — Decision, Disbursement &amp; Servicing</div><div class="et-steps">
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Approval Workflows</div><div class="esd-t">Multi-level authorization with escalation management</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Disbursement</div><div class="esd-t">Automated fund release with complete audit trail</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Loan Servicing</div><div class="esd-t">Repayment, collections, and covenant monitoring</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd"></div></div><div class="esc"><div class="esn">Portfolio Analytics</div><div class="esd-t">Dashboards, exception reporting, at-risk flagging</div></div></div>
+        </div></div>
+        <div class="et-foot etf-sky"><div class="etf-tags"><span class="etag etag-sky">Retail</span><span class="etag etag-sky">MSME</span><span class="etag etag-sky">Corporate</span><span class="etag etag-sky">Housing</span></div><a href="#products" class="etf-link">View Products →</a></div>
+      </div>
+      <div class="etrack">
+        <div class="eth blush"><div class="eth-ico">🏛</div><div><div class="eth-title">Housing Finance Agencies</div><div class="eth-sub">Program admin — intake through compliance monitoring</div></div></div>
+        <div class="et-ph"><div class="et-plbl pl-blush">Phase I — Application &amp; Eligibility</div><div class="et-steps">
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Program Setup</div><div class="esd-t">Configure eligibility rules, scoring criteria, and cycle dates</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Application Intake</div><div class="esd-t">Online portal for member institutions and sponsors</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Eligibility Validation</div><div class="esd-t">Automated rules-based screening with immediate flagging</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div></div><div class="esc"><div class="esn m">Scoring &amp; Ranking</div><div class="esd-t">Automated scoring — transparent and fully auditable</div></div></div>
+        </div></div>
+        <div class="et-ph"><div class="et-plbl pl-blush">Phase II — Award, Disbursement &amp; Compliance</div><div class="et-steps">
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Award Workflows</div><div class="esd-t">Multi-level review and grant authorization — every decision logged</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Subsidy Disbursement</div><div class="esd-t">Fund release tied to compliance checkpoints</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Progress Reporting</div><div class="esd-t">Milestone tracking against award commitments</div></div></div>
+          <div class="et-step"><div class="esl"><div class="esd m"></div></div><div class="esc"><div class="esn m">Compliance Monitoring</div><div class="esd-t">Long-term post-award regulatory monitoring</div></div></div>
+        </div></div>
+        <div class="et-foot etf-blush"><div class="etf-tags"><span class="etag etag-blush">AHP Set-Aside</span><span class="etag etag-blush">AHP Competitive</span><span class="etag etag-blush">CIP</span></div><a href="#products" class="etf-link m">View Products →</a></div>
+      </div>
+    </div>
+    <div class="eco-single rv" id="ep-lend">
+      <div class="etrack"><div class="eth sky"><div class="eth-ico">🏦</div><div><div class="eth-title">Banks &amp; Lending Institutions</div><div class="eth-sub">Complete loan lifecycle</div></div></div><div class="et-ph"><div class="et-plbl pl-sky">Phase I — Origination</div><div class="et-steps"><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Borrower Onboarding</div><div class="esd-t">Digital KYC and customer profile creation</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Loan Application</div><div class="esd-t">Multi-channel intake</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Document Collection</div><div class="esd-t">Automated capture and checks</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div></div><div class="esc"><div class="esn">Credit Evaluation</div><div class="esd-t">Automated underwriting and decision support</div></div></div></div></div><div class="et-ph"><div class="et-plbl pl-sky">Phase II — Decision, Disbursement &amp; Servicing</div><div class="et-steps"><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Approval Workflows</div><div class="esd-t">Multi-level authorization</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Disbursement</div><div class="esd-t">Automated fund release with audit trail</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div><div class="es-line"></div></div><div class="esc"><div class="esn">Loan Servicing</div><div class="esd-t">Repayment, collections, covenant monitoring</div></div></div><div class="et-step"><div class="esl"><div class="esd"></div></div><div class="esc"><div class="esn">Portfolio Analytics</div><div class="esd-t">Dashboards and at-risk flagging</div></div></div></div></div><div class="et-foot etf-sky"><div class="etf-tags"><span class="etag etag-sky">Retail</span><span class="etag etag-sky">MSME</span><span class="etag etag-sky">Corporate</span></div><a href="#products" class="etf-link">View Products →</a></div></div>
+    </div>
+    <div class="eco-single rv" id="ep-prog">
+      <div class="etrack"><div class="eth blush"><div class="eth-ico">🏛</div><div><div class="eth-title">Housing Finance Agencies</div><div class="eth-sub">Full program administration</div></div></div><div class="et-ph"><div class="et-plbl pl-blush">Phase I — Application &amp; Eligibility</div><div class="et-steps"><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Program Setup</div><div class="esd-t">Configure eligibility rules and cycle dates</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Application Intake</div><div class="esd-t">Online portal for members and sponsors</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Eligibility Validation</div><div class="esd-t">Automated screening with flagging</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div></div><div class="esc"><div class="esn m">Scoring &amp; Ranking</div><div class="esd-t">Transparent, auditable models</div></div></div></div></div><div class="et-ph"><div class="et-plbl pl-blush">Phase II — Award, Disbursement &amp; Compliance</div><div class="et-steps"><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Award Workflows</div><div class="esd-t">Multi-level authorization — every decision logged</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Subsidy Disbursement</div><div class="esd-t">Fund release tied to compliance checkpoints</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div><div class="es-line"></div></div><div class="esc"><div class="esn m">Progress Reporting</div><div class="esd-t">Milestone tracking against commitments</div></div></div><div class="et-step"><div class="esl"><div class="esd m"></div></div><div class="esc"><div class="esn m">Compliance Monitoring</div><div class="esd-t">Long-term post-award monitoring</div></div></div></div></div><div class="et-foot etf-blush"><div class="etf-tags"><span class="etag etag-blush">AHP Set-Aside</span><span class="etag etag-blush">AHP Competitive</span><span class="etag etag-blush">CIP</span></div><a href="#products" class="etf-link m">View Products →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="sec results" id="results">
+  <div class="res-lines"><div class="res-line"></div><div class="res-line"></div><div class="res-line"></div></div>
+  <div class="wrap res-in">
+    <div class="res-head rv">
+      <div class="eyebrow ew">Proven Impact</div>
+      <h2 class="h2" style="color:#fff;margin-top:4px">Results from live deployments</h2>
+      <p class="lead" style="color:rgba(255,255,255,.45);margin-top:10px">From platforms in active production — not modeled projections.</p>
+    </div>
+    <div class="res-cards rv">
+      <div class="rcard">
+        <div class="rc-tag">Lending · South Asia</div>
+        <span class="rc-num"><span class="count" data-target="96">0</span><span class="acc">%</span></span>
+        <span class="rc-unit">Digital Processing</span>
+        <div class="rc-div"></div>
+        <p class="rc-desc">Of retail, micro, small, medium, and enterprise loan applications processed fully digitally through the SysArc lending platform at a major financial institution.</p>
+      </div>
+      <div class="rcard">
+        <div class="rc-tag">Grant Administration · United States</div>
+        <span class="rc-num" style="font-size:clamp(36px,5vw,62px)">Weeks<br><span style="font-size:.4em;color:rgba(255,255,255,.25);font-weight:300">to</span><br>Hours</span>
+        <span class="rc-unit">Processing Time Reduced</span>
+        <div class="rc-div"></div>
+        <p class="rc-desc">Grant processing time reduction at a US housing finance agency — full program governance across a network of member commercial banks.</p>
+      </div>
+      <div class="rcard">
+        <div class="rc-tag">Credit Governance · Middle East</div>
+        <span class="rc-num" style="font-size:clamp(30px,4vw,52px)">Faster<br>Loan<br>Turnaround</span>
+        <span class="rc-unit">UAE Financial Institution</span>
+        <div class="rc-div"></div>
+        <p class="rc-desc">Improved turnaround alongside measurable strengthening of credit controls, audit completeness, and operational transparency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="sec products" id="products">
+  <div class="wrap">
+    <div class="sec-lbl rv"><span class="sl-n">04 — Products</span><div class="sl-line"></div></div>
+    <div class="prod-head rv">
+      <div>
+        <div class="eyebrow">Platform Solutions</div>
+        <h2 class="h2">Purpose-built for every<br>lending and program use case</h2>
+      </div>
+      <div class="ftabs">
+        <button class="ftab on" data-f="all">All</button>
+        <button class="ftab" data-f="sub">Subsidy &amp; Program</button>
+        <button class="ftab" data-f="lend">Lending</button>
+      </div>
+    </div>
+    <div class="dlbl show" id="dlbl-sub">Housing Finance &amp; Community Programs</div>
+    <div class="pgrid rv">
+      <div class="pcard show" data-c="sub"><div class="pc-bar pcb-m"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-m">🏠</div><span class="pcbadge pb-m">FHLB · Set-Aside</span></div><div class="pcname">LAPS — AHP Set-Aside</div><p class="pcdesc">End-to-end automation for AHP homeownership set-aside programs — application intake, eligibility validation, approval workflows, grant allocation, disbursement monitoring, and regulatory reporting.</p><div class="pcfoot"><a href="#contact" class="pclink pl-m">Learn More →</a><span class="pcpill pp-m">⚡ Weeks→Hours</span></div></div></div>
+      <div class="pcard show" data-c="sub"><div class="pc-bar pcb-m"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-m">🏆</div><span class="pcbadge pb-m">FHLB · Competitive</span></div><div class="pcname">LAPSplus — AHP Competitive</div><p class="pcdesc">Automation for competitive award cycles — application submission, automated scoring, eligibility validation, multi-level review, authorization, and post-award compliance monitoring.</p><div class="pcfoot"><a href="#contact" class="pclink pl-m">Learn More →</a><span class="pcpill pp-m">📋 Full audit trail</span></div></div></div>
+      <div class="pcard show" data-c="sub"><div class="pc-bar pcb-m"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-m">🏙</div><span class="pcbadge pb-m">FHLB · Community</span></div><div class="pcname">CIP &amp; ELEVATE</div><p class="pcdesc">Community Investment Program automation — credit application, eligibility, approvals, advance processing, and reporting for community development programs.</p><div class="pcfoot"><a href="#contact" class="pclink pl-m">Learn More →</a><span class="pcpill pp-m">🏦 Member-facing</span></div></div></div>
+      <div class="pcard pcard-empty" data-c="sub" style="visibility:hidden;pointer-events:none"></div>
+    </div>
+    <div class="dlbl show" id="dlbl-lend">Banks &amp; Lending Institutions</div>
+    <div class="pgrid rv">
+      <div class="pcard show" data-c="lend"><div class="pc-bar pcb-n"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-n">📄</div><span class="pcbadge pb-n">Origination</span></div><div class="pcname">Loan Origination System</div><p class="pcdesc">Configurable platform for digital loan applications, automated underwriting, approval hierarchies, credit policy enforcement, and document management — retail, MSME, corporate, agriculture, housing.</p><div class="pcfoot"><a href="#contact" class="pclink pl-n">Learn More →</a><span class="pcpill pp-n">⚙ Configurable</span></div></div></div>
+      <div class="pcard show" data-c="lend"><div class="pc-bar pcb-n"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-n">💻</div><span class="pcbadge pb-n">Digital</span></div><div class="pcname">Digital Lending Platform</div><p class="pcdesc">Infrastructure for digital borrower onboarding, multi-channel loan submission, integrated credit evaluation, and straight-through processing for retail and SME at scale.</p><div class="pcfoot"><a href="#contact" class="pclink pl-n">Learn More →</a><span class="pcpill pp-n">📱 Web &amp; Mobile</span></div></div></div>
+      <div class="pcard show" data-c="lend"><div class="pc-bar pcb-n"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-n">📱</div><span class="pcbadge pb-n">Field</span></div><div class="pcname">Mobility Module</div><p class="pcdesc">Mobile app for field officers — customer onboarding, document capture, eligibility checks, and secure offline synchronization with the core lending platform.</p><div class="pcfoot"><a href="#contact" class="pclink pl-n">Learn More →</a><span class="pcpill pp-n">📶 Offline sync</span></div></div></div>
+      <div class="pcard show" data-c="lend"><div class="pc-bar pcb-p"></div><div class="pcbody"><div class="pc-row1"><div class="pcico ico-p">🏪</div><span class="pcbadge pb-p">MCA</span></div><div class="pcname">Merchant Cash Advance</div><p class="pcdesc">Full-lifecycle MCA automation — merchant onboarding, underwriting, broker management, repayment tracking, collections, and portfolio performance monitoring.</p><div class="pcfoot"><a href="#contact" class="pclink pl-p">Learn More →</a><span class="pcpill pp-p">💳 Full lifecycle</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY SYSARC ═══ -->
+<section class="sec why" id="about">
+  <div class="wrap">
+    <div class="sec-lbl rv"><span class="sl-n">05 — Why SysArc</span><div class="sl-line"></div></div>
+    <div class="rv">
+      <div class="eyebrow">Why SysArc</div>
+      <h2 class="h2" style="margin-bottom:12px">Built for institutions that<br>cannot afford to fail</h2>
+      <p class="lead">Platforms designed around compliance requirements, audit obligations, and operational realities of lending institutions and program administrators.</p>
+    </div>
+    <div class="why-lay">
+      <div class="why-cards rv">
+        <div class="wcard"><div class="wico">🏛</div><div><div class="wc-title">Domain-Specific Design</div><p class="wc-body">Purpose-built for lending operations and financial program management — not a repurposed CRM or ERP. Workflows are native to the domain.</p></div></div>
+        <div class="wcard"><div class="wico">🛡</div><div><div class="wc-title">Governance by Architecture</div><p class="wc-body">Audit trails, authorization controls, and policy enforcement are embedded — not bolted on. Every disbursement tied to a compliance checkpoint.</p></div></div>
+        <div class="wcard"><div class="wico">⚙</div><div><div class="wc-title">Configurable Without Rebuilding</div><p class="wc-body">Platforms adapt to institutional credit policies through configuration — not custom development. Changes applied without disrupting live operations.</p></div></div>
+        <div class="wcard"><div class="wico">🔌</div><div><div class="wc-title">Integration-Ready Architecture</div><p class="wc-body">API-driven design connecting with core banking, credit bureaus, e-KYC providers, and external data. 50+ integrations without custom middleware.</p></div></div>
+        <div class="wcard"><div class="wico">🌍</div><div><div class="wc-title">Proven Across Two Client Types</div><p class="wc-body">Active deployments at Federal Home Loan Banks managing housing grants, and at commercial banks across the Middle East, South Asia, Latin America, and Africa.</p></div></div>
+      </div>
+      <div class="why-side rv">
+        <div class="gp">
+          <div class="gp-h">Global Deployments</div>
+          <div class="gp-s">Active across 4 continents</div>
+          <div class="regions">
+            <div class="rg"><span class="rf">🇺🇸</span><div><div class="rn">United States</div><div class="rp">FHLB Atlanta · FHLB Indianapolis · Highpoints Funding</div></div></div>
+            <div class="rg"><span class="rf">🇦🇪</span><div><div class="rn">Middle East — UAE</div><div class="rp">Abu Dhabi Commercial Bank · Al Masraf</div></div></div>
+            <div class="rg"><span class="rf">🇮🇳</span><div><div class="rn">South Asia — India</div><div class="rp">Federal Bank · Major retail and commercial banks</div></div></div>
+            <div class="rg"><span class="rf">🌎</span><div><div class="rn">Latin America</div><div class="rp">Soluciones de Capital · Xtenda</div></div></div>
+            <div class="rg"><span class="rf">🌍</span><div><div class="rn">Africa</div><div class="rp">Zambia · Emerging market programs</div></div></div>
+          </div>
+        </div>
+        <div class="her">
+          <div class="her-lbl">Platform Heritage</div>
+          <p class="her-txt">SysArc US Inc delivers platforms developed by <strong>SysArc Infomatix Pvt Ltd</strong> — a specialist financial technology company with a strong track record across multiple markets and regulatory environments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-in rv">
+      <div>
+        <div class="cta-h">Ready to modernize your program operations?</div>
+        <div class="cta-p">Talk to the SysArc team — whether you originate loans or administer housing and community programs.</div>
+      </div>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-white">See a Demo</a>
+        <a href="mailto:sales@sysarcinfomatix.com" class="btn-gold">Email Us ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-lbl rv" style="margin-bottom:44px"><span class="sl-n" style="color:rgba(255,255,255,.2)">07 — Contact</span><div class="sl-line" style="background:linear-gradient(90deg,rgba(255,255,255,.08),transparent)"></div></div>
+    <div class="contact-lay">
+      <div class="rv">
+        <div class="eyebrow ew">Get in Touch</div>
+        <h2 class="h2" style="color:#fff;margin-top:4px;font-size:clamp(26px,3.5vw,44px)">Request a demo or<br>start a conversation</h2>
+        <p class="cl-p">Reach the SysArc team about your institution's requirements — whether you originate loans or administer housing and community programs.</p>
+        <div class="cl-cons">
+          <a href="mailto:sales@sysarcinfomatix.com" class="ccon"><div class="ccico">✉</div>sales@sysarcinfomatix.com</a>
+          <a href="tel:+16787791718" class="ccon"><div class="ccico">📞</div>+1 (678) 779 1718</a>
+          <div class="ccon"><div class="ccico">📍</div>Florida, United States</div>
+        </div>
+      </div>
+      <div class="rv">
+        <form class="cform" id="cForm"
+          action="https://formsubmit.co/sales@sysarcinfomatix.com"
+          method="POST">
+          <input type="hidden" name="_subject" value="New Demo Request — SysArc US Inc Website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <div class="frow">
+            <div class="fg"><label class="fl">First Name *</label><input type="text" name="first_name" class="fi" required placeholder="Jane"></div>
+            <div class="fg"><label class="fl">Last Name *</label><input type="text" name="last_name" class="fi" required placeholder="Smith"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label class="fl">Work Email *</label><input type="email" name="email" class="fi" required placeholder="jane@institution.com"></div>
+            <div class="fg"><label class="fl">Phone</label><input type="tel" name="phone" class="fi" placeholder="+1 (000) 000-0000"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label class="fl">Institution *</label><input type="text" name="institution" class="fi" required placeholder="Institution name"></div>
+            <div class="fg"><label class="fl">Type *</label>
+              <select name="institution_type" class="fs" required>
+                <option value="">Select…</option>
+                <option>Federal Home Loan Bank</option>
+                <option>Commercial Bank</option>
+                <option>Development Finance Institution</option>
+                <option>Alternative Lender</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg" style="margin-bottom:12px"><label class="fl">How can we help?</label><textarea name="message" class="ft" placeholder="Tell us about your requirements…"></textarea></div>
+          <button type="submit" class="fsub"><span>Send Message</span><span class="arr">↗</span></button>
+          <div class="fok" id="fok">✅ Message sent! We'll be in touch shortly.</div>
+          <p class="fprivacy">Your information is used only to respond to your enquiry. Not shared with third parties.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="fb-name">SysArc US Inc</span>
+        <p class="fb-txt">Enterprise platforms for digital lending automation and financial program management — deployed across the United States, Middle East, South Asia, Latin America, and Africa.</p>
+        <p class="fb-her">Platforms developed by SysArc Infomatix Pvt Ltd, a specialist financial technology company with a strong track record across multiple markets and regulatory environments.</p>
+        <div class="fcons">
+          <a href="mailto:sales@sysarcinfomatix.com" class="fcon"><div class="fci">✉</div>sales@sysarcinfomatix.com</a>
+          <a href="tel:+16787791718" class="fcon"><div class="fci">📞</div>+1 (678) 779 1718</a>
+          <div class="fcon"><div class="fci">📍</div>Florida, United States</div>
+        </div>
+      </div>
+      <div class="fcol"><h4>Products</h4><ul class="flinks"><li><a href="#products">LAPS — AHP Set-Aside</a></li><li><a href="#products">LAPSplus — Competitive</a></li><li><a href="#products">CIP &amp; ELEVATE</a></li><li><a href="#products">Loan Origination System</a></li><li><a href="#products">Digital Lending Platform</a></li><li><a href="#products">Mobility Module</a></li><li><a href="#products">MCA Platform</a></li></ul></div>
+      <div class="fcol"><h4>Markets</h4><ul class="flinks"><li><a href="#about">Federal Home Loan Banks</a></li><li><a href="#about">Commercial Banks</a></li><li><a href="#about">Development Finance</a></li><li><a href="#about">Alternative Lenders</a></li><li><a href="#about">Emerging Markets</a></li></ul></div>
+      <div class="fcol"><h4>Company</h4><ul class="flinks"><li><a href="#about">About SysArc</a></li><li><a href="#results">Results</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">Request a Demo</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-btm">
+      <p>© 2026 SysArc US Inc. All rights reserved. Platforms developed by SysArc Infomatix Pvt Ltd.</p>
+      <div class="fflags"><span class="ff">🇺🇸 US</span><span class="ff">🇦🇪 UAE</span><span class="ff">🇮🇳 India</span><span class="ff">🌎 LatAm</span><span class="ff">🌍 Africa</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+});
+
+(function animRing(){
+  rx += (mx-rx) * 0.14;
+  ry += (my-ry) * 0.14;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.addEventListener('mousedown', () => cursor.classList.add('click'));
+document.addEventListener('mouseup',   () => cursor.classList.remove('click'));
+
+document.querySelectorAll('a,button,.cap,.pcard,.wcard,.rcard,.rg,.hcs,.etrack,.hst').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+/* ══════════════════════════════════════════
+   PARTICLE CANVAS HERO
+══════════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('heroCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize(){
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLOURS = ['#D4E4F4','#F0D4DC','#E0D4F0','#C9943A'];
+
+  for(let i=0;i<55;i++){
+    particles.push({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*3+1,
+      vx: (Math.random()-.5)*0.35,
+      vy: (Math.random()-.5)*0.35,
+      col: COLOURS[Math.floor(Math.random()*COLOURS.length)],
+      o: Math.random()*.6+.2
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Draw connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){
+          ctx.beginPath();
+          ctx.strokeStyle=`rgba(22,43,85,${0.06*(1-d/130)})`;
+          ctx.lineWidth=.7;
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    // Draw dots
+    particles.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.col;
+      ctx.globalAlpha=p.o;
+      ctx.fill();
+      ctx.globalAlpha=1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══════════════════════════════════════════
+   HERO CARD 3D TILT
+══════════════════════════════════════════ */
+const heroCard = document.getElementById('heroCard');
+if(heroCard){
+  heroCard.addEventListener('mousemove', e => {
+    const r  = heroCard.getBoundingClientRect();
+    const cx = r.left + r.width/2;
+    const cy = r.top  + r.height/2;
+    const dx = (e.clientX - cx) / (r.width/2);
+    const dy = (e.clientY - cy) / (r.height/2);
+    heroCard.style.transform = `perspective(900px) rotateY(${dx*6}deg) rotateX(${-dy*4}deg) scale(1.01)`;
+  });
+  heroCard.addEventListener('mouseleave', () => {
+    heroCard.style.transform = 'perspective(900px) rotateY(0) rotateX(0) scale(1)';
+    heroCard.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+    setTimeout(()=>heroCard.style.transition='',500);
+  });
+}
+
+/* ══════════════════════════════════════════
+   MAGNETIC BUTTONS
+══════════════════════════════════════════ */
+document.querySelectorAll('.mag-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r  = btn.getBoundingClientRect();
+    const cx = r.left + r.width/2;
+    const cy = r.top  + r.height/2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    btn.querySelector('.btn-prim').style.transform =
+      `translate(${dx*.25}px,${dy*.25}px) translateY(-3px) scale(1.02)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.querySelector('.btn-prim').style.transform='';
+  });
+});
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), {passive:true});
+
+function toggleMob(){
+  const m = document.getElementById('mobNav');
+  m.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+
+/* ══════════════════════════════════════════
+   SMOOTH SCROLL
+══════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    const h = this.getAttribute('href');
+    if(h==='#') return;
+    e.preventDefault();
+    const t = document.querySelector(h);
+    if(t) window.scrollTo({top: t.offsetTop-68, behavior:'smooth'});
+  });
+});
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i*72);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold:0.06});
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* ══════════════════════════════════════════
+   COUNTER ANIMATION
+══════════════════════════════════════════ */
+function animCount(el, target, dur=1800){
+  let start=null;
+  function step(ts){
+    if(!start) start=ts;
+    const p=Math.min((ts-start)/dur,1);
+    const ease = 1-Math.pow(1-p,3);
+    el.textContent = Math.floor(ease*target);
+    if(p<1) requestAnimationFrame(step);
+    else el.textContent=target;
+  }
+  requestAnimationFrame(step);
+}
+
+const cobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const t=parseInt(e.target.dataset.target);
+      animCount(e.target, t);
+      cobs.unobserve(e.target);
+    }
+  });
+}, {threshold:.3});
+document.querySelectorAll('.count[data-target]').forEach(el => cobs.observe(el));
+
+/* ══════════════════════════════════════════
+   HERO CARD TABS
+══════════════════════════════════════════ */
+function hcTab(btn, id){
+  document.querySelectorAll('.hct').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.hc-panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+/* ══════════════════════════════════════════
+   ECOSYSTEM SWITCHER
+══════════════════════════════════════════ */
+function ecoSw(mode){
+  ['both','lend','prog'].forEach(m=>{
+    const b=document.getElementById('sw-'+m);
+    b.classList.remove('on-n','on-m');
+  });
+  document.getElementById('sw-'+mode).classList.add(mode==='prog'?'on-m':'on-n');
+  const both=document.getElementById('ep-both');
+  const lend=document.getElementById('ep-lend');
+  const prog=document.getElementById('ep-prog');
+  both.style.display='none'; lend.classList.remove('on'); prog.classList.remove('on');
+  if(mode==='both') both.style.display='grid';
+  else if(mode==='lend') lend.classList.add('on');
+  else prog.classList.add('on');
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT FILTER
+══════════════════════════════════════════ */
+document.querySelectorAll('.ftab').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    const f=this.dataset.f;
+    document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+    this.classList.add('on');
+    document.querySelectorAll('.pcard[data-c]').forEach(c=>{
+      const empty=c.classList.contains('pcard-empty');
+      if(empty){ c.classList.toggle('show', f==='all'); }
+      else { c.classList.toggle('show', f==='all'||c.dataset.c===f); }
+    });
+    ['dlbl-sub','dlbl-lend'].forEach(id=>{
+      const el=document.getElementById(id); if(!el) return;
+      el.classList.toggle('show', f==='all'||(f==='sub'&&id==='dlbl-sub')||(f==='lend'&&id==='dlbl-lend'));
+    });
+  });
+});
+
+/* ══════════════════════════════════════════
+   FORM SUBMIT (AJAX)
+══════════════════════════════════════════ */
+document.getElementById('cForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn=this.querySelector('.fsub');
+  btn.querySelector('span').textContent='Sending…';
+  btn.disabled=true;
+  try{
+    const fd=new FormData(this);
+    await fetch(this.action, {method:'POST',body:fd,headers:{Accept:'application/json'}});
+    btn.style.display='none';
+    document.getElementById('fok').classList.add('show');
+    this.reset();
+  } catch(err){
+    btn.style.display='none';
+    document.getElementById('fok').classList.add('show');
+    this.reset();
+  }
+});
+
+/* ══════════════════════════════════════════
+   CAP CARDS — 3D TILT ON HOVER
+══════════════════════════════════════════ */
+document.querySelectorAll('.cap').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+    const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    card.style.transform=`translateY(-6px) scale(1.01) rotateY(${dx*4}deg) rotateX(${-dy*3}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+</script>
+</body>
+</html>
